@@ -1,0 +1,16 @@
+{
+  "name": "secure-api-lab",
+  "version": "1.0.0",
+  "description": "A teaching REST API demonstrating authentication, authorization, and request logging with Express.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-client.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
