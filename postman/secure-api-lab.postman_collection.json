@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "Secure API Lab",
+    "description": "Sequential checks for the public route, authentication, authorization, validation, deletion, and 404 responses.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "createdId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "GET / (public)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "GET /documents (no credentials, 401)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/documents" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 401', () => pm.response.to.have.status(401));"] } }]
+    },
+    {
+      "name": "GET /documents (user, 200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Login", "value": "user1" },
+          { "key": "X-Password", "value": "password123" }
+        ],
+        "url": "{{baseUrl}}/documents"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "GET /employees (user, 403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Login", "value": "user1" },
+          { "key": "X-Password", "value": "password123" }
+        ],
+        "url": "{{baseUrl}}/employees"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 403', () => pm.response.to.have.status(403));"] } }]
+    },
+    {
+      "name": "GET /employees (admin, 200)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Login", "value": "admin1" },
+          { "key": "X-Password", "value": "password123" }
+        ],
+        "url": "{{baseUrl}}/employees"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "POST /documents (valid, 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-Login", "value": "user1" },
+          { "key": "X-Password", "value": "password123" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman test document\",\n  \"content\": \"Created by the Postman collection.\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/documents"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 201', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('createdId', pm.response.json().id);"] } }]
+    },
+    {
+      "name": "POST /documents (missing title, 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-Login", "value": "user1" },
+          { "key": "X-Password", "value": "password123" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"content\": \"Missing title.\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/documents"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 400', () => pm.response.to.have.status(400));"] } }]
+    },
+    {
+      "name": "DELETE /documents/{{createdId}} (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "X-Login", "value": "user1" },
+          { "key": "X-Password", "value": "password123" }
+        ],
+        "url": "{{baseUrl}}/documents/{{createdId}}"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 204', () => pm.response.to.have.status(204));"] } }]
+    },
+    {
+      "name": "GET /non-existent (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/non-existent" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Returns 404', () => pm.response.to.have.status(404));"] } }]
+    }
+  ]
+}
