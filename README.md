@@ -67,9 +67,11 @@ const adminOnlyMiddleware = (req, res, next) => {
 | `GET /employees` | Лише Admin | Отримати список співробітників | `200`, `401`, `403` |
 | `GET /non-existent` | Будь-хто | Неіснуючий маршрут | `404` |
 
-## Приклади перевірених відповідей API
+## Скріншоти тестування в Postman
 
 ### 1. Успішний запит (`200 OK`) — `GET /documents` (з заголовками `user1`)
+
+![Postman 200 OK GET /documents](docs/screenshots/01-get-documents-200.png)
 
 ```json
 [
@@ -88,6 +90,8 @@ const adminOnlyMiddleware = (req, res, next) => {
 
 ### 2. Помилка автентифікації (`401 Unauthorized`) — `GET /documents` без заголовків
 
+![Postman 401 Unauthorized](docs/screenshots/02-unauthorized-401.png)
+
 ```json
 {
   "message": "Authentication failed. Provide valid credentials in the X-Login and X-Password headers."
@@ -96,6 +100,8 @@ const adminOnlyMiddleware = (req, res, next) => {
 
 ### 3. Помилка авторизації (`403 Forbidden`) — `GET /employees` із правами `user1`
 
+![Postman 403 Forbidden](docs/screenshots/03-forbidden-403.png)
+
 ```json
 {
   "message": "Access denied. Admin role required."
@@ -103,6 +109,8 @@ const adminOnlyMiddleware = (req, res, next) => {
 ```
 
 ### 4. Неіснуючий маршрут (`404 Not Found`) — `GET /non-existent`
+
+![Postman 404 Not Found](docs/screenshots/04-not-found-404.png)
 
 ```json
 {
